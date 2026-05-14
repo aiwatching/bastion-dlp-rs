@@ -28,6 +28,49 @@ Or use a local checkout during development:
 bastion-dlp = { path = "../bastion-dlp-rs" }
 ```
 
+## Get the rule pack
+
+**This crate does not bundle production rules.** Grab them from the companion repo:
+
+**👉 https://github.com/aiwatching/bastion_signature/tree/v0.1/patterns**
+
+You need these three files (or whichever subset fits your use case):
+
+| File | What it covers |
+|------|----------------|
+| `high-confidence.yaml` | API keys (AWS, GitHub, Slack, OpenAI, Anthropic, Google AI, …), private keys |
+| `validated.yaml` | Credit card (Luhn-validated), US SSN |
+| `context-aware.yaml` | Email, phone, IPv4, driver license, passport (requires context keywords nearby) |
+
+> Skip `schema.yaml` — it's documentation, not rules. The loader ignores it automatically.
+
+### Three ways to pull them into your project
+
+**1. Copy the files in (simplest)**
+
+```bash
+mkdir -p patterns
+curl -L https://raw.githubusercontent.com/aiwatching/bastion_signature/v0.1/patterns/high-confidence.yaml -o patterns/high-confidence.yaml
+curl -L https://raw.githubusercontent.com/aiwatching/bastion_signature/v0.1/patterns/validated.yaml      -o patterns/validated.yaml
+curl -L https://raw.githubusercontent.com/aiwatching/bastion_signature/v0.1/patterns/context-aware.yaml  -o patterns/context-aware.yaml
+```
+
+**2. As a git submodule (stays in sync with upstream)**
+
+```bash
+git submodule add -b v0.1 https://github.com/aiwatching/bastion_signature.git patterns/bastion_signature
+```
+
+Then load with `Engine::from_yaml_dir("patterns/bastion_signature/patterns")`.
+
+**3. Clone separately and point at it**
+
+```bash
+git clone -b v0.1 https://github.com/aiwatching/bastion_signature ~/.local/share/bastion_signature
+```
+
+Then `Engine::from_yaml_dir("~/.local/share/bastion_signature/patterns")`.
+
 ## Usage
 
 ```rust
@@ -58,7 +101,7 @@ let engine = Engine::from_yaml_file("./rules.yaml")?;
 
 ## Pattern schema
 
-Identical to the [bastion_signature schema](../bastion_signature/patterns/schema.yaml). Supported fields:
+Identical to the [bastion_signature schema](https://github.com/aiwatching/bastion_signature/blob/v0.1/patterns/schema.yaml). Supported fields:
 
 | Field            | Required | Notes                                                                 |
 |------------------|----------|-----------------------------------------------------------------------|
