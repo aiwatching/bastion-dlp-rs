@@ -1,5 +1,7 @@
 # bastion-dlp
 
+> **Integration guide:** [English](./INTEGRATION.md) · [中文](./INTEGRATION.zh-CN.md)
+
 Embeddable DLP (Data Loss Prevention) scanner for Rust. Designed for **MCP server output redaction** — load YAML rules once, then call `redact()` on every tool result before returning it to the LLM.
 
 - **YAML-driven rules**, compatible with the [bastion_signature](https://github.com/aiwatching/bastion_signature) pack.
