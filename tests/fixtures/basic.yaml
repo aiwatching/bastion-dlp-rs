@@ -1,0 +1,36 @@
+patterns:
+  - name: openai-api-key
+    category: high-confidence
+    regex: 'sk-(?!ant-)[A-Za-z0-9_-]{40,}'
+    flags: g
+    description: OpenAI API Key
+
+  - name: anthropic-api-key
+    category: high-confidence
+    regex: 'sk-ant-[A-Za-z0-9_-]{36,}'
+    flags: g
+    description: Anthropic API Key
+
+  - name: github-token
+    category: high-confidence
+    regex: 'ghp_[A-Za-z0-9]{36}'
+    flags: g
+    description: GitHub Personal Access Token
+
+  - name: credit-card
+    category: validated
+    regex: '\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|6(?:011|5[0-9]{2})[0-9]{12})\b'
+    flags: g
+    description: Credit Card
+    validator: luhn
+
+  - name: email-address
+    category: context-aware
+    regex: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+    flags: g
+    description: Email Address
+    requireContext:
+      - email
+      - contact
+      - send to
+      - mailto

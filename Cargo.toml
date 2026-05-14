@@ -1,0 +1,20 @@
+[package]
+name = "bastion-dlp"
+version = "0.1.0"
+edition = "2021"
+description = "Embeddable DLP (Data Loss Prevention) scanner — regex + context + validators. YAML-driven rules, designed for MCP server output redaction."
+license = "Apache-2.0"
+repository = "https://github.com/aiwatching/bastion"
+readme = "README.md"
+keywords = ["dlp", "redaction", "security", "mcp", "secrets"]
+categories = ["text-processing"]
+
+[dependencies]
+fancy-regex = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_yaml_ng = "0.10"
+walkdir = "2"
+thiserror = "1"
+
+[dev-dependencies]
+# nothing extra for now
